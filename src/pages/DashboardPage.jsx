@@ -2,7 +2,7 @@ import { Alert, Badge, Card, Group, Loader, SimpleGrid, Stack, Text, Title } fro
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { restaurantApi } from '../api/restaurant.api'
-import { selectCurrentUser } from '../features/auth/authSlice'
+import { selectCurrentUser } from '../redux/slices/auth.slice'
 
 export function DashboardPage() {
   const user = useSelector(selectCurrentUser)

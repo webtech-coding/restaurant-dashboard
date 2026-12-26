@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { AuthLayout } from '../layouts/AuthLayout'
 import { DashboardLayout } from '../layouts/DashboardLayout'
 import { DashboardPage } from '../pages/DashboardPage'
+import MenuPage from './../pages/MenuPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { RegisterPage } from '../pages/RegisterPage'
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
         children: [
           { path: PATHS.LOGIN, element: <LoginPage /> },
           { path: PATHS.REGISTER, element: <RegisterPage /> },
+          { path: PATHS.REGISTER, element: <RegisterPage /> },
         ],
       },
     ],
@@ -27,7 +29,17 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <DashboardLayout />,
-        children: [{ index: true, element: <DashboardPage /> }],
+        children: [
+          { index: true, element: <DashboardPage /> },
+          {
+            path: PATHS.MENUS,
+            element: <MenuPage />,
+          },
+          {
+            path: PATHS.ORDERS,
+            element: <div>this is order</div>,
+          },
+        ],
       },
     ],
   },

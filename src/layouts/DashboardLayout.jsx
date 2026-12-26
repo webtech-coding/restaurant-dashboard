@@ -1,13 +1,16 @@
 import { AppShell, Avatar, Burger, Group, Menu, NavLink, Text, UnstyledButton } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { IconChevronDown, IconLayoutDashboard, IconLogout } from '@tabler/icons-react'
+import { IconChevronDown, IconLayoutDashboard, IconLogout, IconMenu } from '@tabler/icons-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, Outlet, useLocation } from 'react-router'
-import { selectCurrentUser, signOut } from '../features/auth/authSlice'
+import { selectCurrentUser, signOut } from '../redux/slices/auth.slice'
 import { PATHS } from '../routes/paths'
 
 // Add new sidebar pages here (and their route in routes/router.jsx).
-const NAV_ITEMS = [{ label: 'Dashboard', path: PATHS.DASHBOARD, icon: IconLayoutDashboard }]
+const NAV_ITEMS = [
+  { label: 'Dashboard', path: PATHS.DASHBOARD, icon: IconLayoutDashboard },
+  { label: 'Menus', path: PATHS.MENUS, icon: IconMenu },
+]
 
 export function DashboardLayout() {
   const [opened, { toggle, close }] = useDisclosure()

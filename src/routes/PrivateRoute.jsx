@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { FullPageLoader } from '../components/FullPageLoader'
-import { selectAuthStatus } from '../features/auth/authSlice'
+import { selectAuthStatus } from '../redux/slices/auth.slice'
 import { PATHS } from './paths'
 
 // Only signed-in restaurant owners get through. Others go to the login page, which

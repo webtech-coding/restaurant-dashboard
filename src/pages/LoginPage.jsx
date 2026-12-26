@@ -3,7 +3,7 @@ import { hasLength, isEmail, useForm } from '@mantine/form'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useLocation } from 'react-router'
-import { signIn } from '../features/auth/authSlice'
+import { signIn } from '../redux/slices/auth.slice'
 import { PATHS } from '../routes/paths'
 import { toFormErrors } from '../utils/formErrors'
 
