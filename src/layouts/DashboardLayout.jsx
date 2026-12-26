@@ -1,6 +1,12 @@
 import { AppShell, Avatar, Burger, Group, Menu, NavLink, Text, UnstyledButton } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { IconChevronDown, IconLayoutDashboard, IconLogout, IconMenu } from '@tabler/icons-react'
+import {
+  IconBell,
+  IconChevronDown,
+  IconLayoutDashboard,
+  IconLogout,
+  IconMenu,
+} from '@tabler/icons-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, Outlet, useLocation } from 'react-router'
 import { selectCurrentUser, signOut } from '../redux/slices/auth.slice'
@@ -10,6 +16,7 @@ import { PATHS } from '../routes/paths'
 const NAV_ITEMS = [
   { label: 'Dashboard', path: PATHS.DASHBOARD, icon: IconLayoutDashboard },
   { label: 'Menus', path: PATHS.MENUS, icon: IconMenu },
+  { label: 'Orders', path: PATHS.ORDERS, icon: IconBell },
 ]
 
 export function DashboardLayout() {

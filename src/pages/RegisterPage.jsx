@@ -1,8 +1,10 @@
-import { Alert, Anchor, Button, PasswordInput, Stack, Text, TextInput } from '@mantine/core'
+import { Alert, Anchor, Button, Stack, Text, TextInput } from '@mantine/core'
 import { hasLength, isEmail, matches, useForm } from '@mantine/form'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from 'react-router'
+import { AuthHeading } from '../components/AuthHeading'
+import { ShowHidePasswordInput } from '../components/ShowHidePasswordInput'
 import { registerOwner } from '../redux/slices/auth.slice'
 import { PATHS } from '../routes/paths'
 import { toFormErrors } from '../utils/formErrors'
@@ -40,42 +42,45 @@ export function RegisterPage() {
   }
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
-      <Stack>
-        {error && <Alert color="red">{error}</Alert>}
-        <TextInput label="Name" required key={form.key('name')} {...form.getInputProps('name')} />
-        <TextInput
-          label="Email"
-          autoComplete="email"
-          required
-          key={form.key('email')}
-          {...form.getInputProps('email')}
-        />
-        <TextInput
-          label="Phone"
-          placeholder="+9779800000000"
-          autoComplete="tel"
-          required
-          key={form.key('phone')}
-          {...form.getInputProps('phone')}
-        />
-        <PasswordInput
-          label="Password"
-          autoComplete="new-password"
-          required
-          key={form.key('password')}
-          {...form.getInputProps('password')}
-        />
-        <Button type="submit" fullWidth loading={submitting}>
-          Create account
-        </Button>
-        <Text size="sm" ta="center">
-          Already have an account?{' '}
-          <Anchor component={Link} to={PATHS.LOGIN}>
-            Sign in
-          </Anchor>
-        </Text>
-      </Stack>
-    </form>
+    <Stack gap={40}>
+      <AuthHeading subtitle="Create an account to manage your restaurant." />
+      <form onSubmit={form.onSubmit(handleSubmit)} noValidate>
+        <Stack>
+          {error && <Alert color="red">{error}</Alert>}
+          <TextInput label="Name" required key={form.key('name')} {...form.getInputProps('name')} />
+          <TextInput
+            label="Email"
+            autoComplete="email"
+            required
+            key={form.key('email')}
+            {...form.getInputProps('email')}
+          />
+          <TextInput
+            label="Phone"
+            placeholder="+9779800000000"
+            autoComplete="tel"
+            required
+            key={form.key('phone')}
+            {...form.getInputProps('phone')}
+          />
+          <ShowHidePasswordInput
+            label="Password"
+            autoComplete="new-password"
+            required
+            key={form.key('password')}
+            {...form.getInputProps('password')}
+          />
+          <Button type="submit" fullWidth color="#18201c" loading={submitting}>
+            Create account
+          </Button>
+          <Text size="sm" ta="center">
+            Already have an account?{' '}
+            <Anchor component={Link} to={PATHS.LOGIN}>
+              Sign in
+            </Anchor>
+          </Text>
+        </Stack>
+      </form>
+    </Stack>
   )
 }

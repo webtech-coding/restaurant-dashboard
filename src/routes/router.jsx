@@ -3,6 +3,7 @@ import { AuthLayout } from '../layouts/AuthLayout'
 import { DashboardLayout } from '../layouts/DashboardLayout'
 import { DashboardPage } from '../pages/DashboardPage'
 import MenuPage from './../pages/MenuPage'
+import OrdersPage from '../pages/OrdersPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { RegisterPage } from '../pages/RegisterPage'
@@ -37,7 +38,7 @@ export const router = createBrowserRouter([
           },
           {
             path: PATHS.ORDERS,
-            element: <div>this is order</div>,
+            element: <OrdersPage />,
           },
         ],
       },

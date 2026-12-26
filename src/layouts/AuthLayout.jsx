@@ -1,20 +1,17 @@
-import { Center, Container, Paper, Text, Title } from '@mantine/core'
 import { Outlet } from 'react-router'
+import classes from './AuthLayout.module.css'
 
+// Split screen shared by the login and register pages: photo on the left, form on the right.
+// The photo is served from public/images/login-hero.jpg.
 export function AuthLayout() {
   return (
-    <Center mih="100vh" bg="gray.0">
-      <Container size={420} w="100%" py="xl">
-        <Title ta="center" order={2}>
-          Restaurant Dashboard
-        </Title>
-        <Text c="dimmed" size="sm" ta="center" mt={5} mb="lg">
-          Manage your restaurant, menu and orders
-        </Text>
-        <Paper withBorder shadow="sm" p="xl">
+    <div className={classes.root}>
+      <div className={classes.image} role="presentation" />
+      <main className={classes.panel}>
+        <div className={classes.content}>
           <Outlet />
-        </Paper>
-      </Container>
-    </Center>
+        </div>
+      </main>
+    </div>
   )
 }

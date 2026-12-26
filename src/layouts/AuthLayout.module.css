@@ -1,0 +1,30 @@
+.root {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left half: full-height photo. Below md it is hidden and the form takes the full width. */
+.image {
+  /* Exactly half: with flex: 1 the panel's padding would make it wider than the photo. */
+  flex: 0 0 50%;
+  /* Dark fallback so the page still looks right until the photo is added. */
+  background: #0b0b0b url('/images/login-hero.jpg') center / cover no-repeat;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    display: none;
+  }
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-xl);
+  background-color: #f2f4f2;
+}
+
+.content {
+  width: 100%;
+  max-width: 320px;
+}
